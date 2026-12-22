@@ -4,8 +4,7 @@ Build a static browser simulation with **Three.js, semantic HTML, plain CSS and 
 
 ## Project conventions
 
-- This repository starts with guidance and a `.gitignore`. There is no app, package manifest or test suite yet. Ignore patterns do not establish a package manager or runnable commands.
-- For the first implementation, use `index.html`, a linked stylesheet and native JavaScript modules loaded with `type="module"`. Use relative paths for local files so the app works under a URL subpath. Keep it runnable without a build.
+- `index.html` defines the controls and pins Three.js in the import map. `styles.css` controls layout and `main.js` renders the pendulum wave. Use relative paths for local files so the app works under a URL subpath. Keep it runnable without a build.
 - Keep simulation state and units in JavaScript. The scene and HTML readouts should display the same state. Let the user change the simulated system and observe a consequence beyond moving the camera.
 
 ## Project skills
@@ -20,6 +19,10 @@ Read the relevant skill before making a change. Combine skills when a feature sp
 
 ## Verification
 
-Once `index.html` exists, serve the repository root over local HTTP. Opening modules through `file://` can fail. Document the actual preview and test commands as they become available. Add a repeatable check for each new behavior.
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root or use another local static server. Open `http://127.0.0.1:8000/` in a WebGL 2 browser with access to jsDelivr. Check module syntax with `node --input-type=module --check < main.js`. Neither tool is a runtime dependency.
 
-Check the initial view, vary a parameter and confirm the expected effect, then repeat after reset. Try a narrow viewport, resize the canvas and exercise keyboard and pointer controls. Check the console and network panel for errors. Report what you verified and any gaps in browser or device coverage.
+Pause the wave, then drag the view and try the arrow keys with the canvas focused. Check playback at 0.25× and 2×. Reset should restore the opening view and 1× speed. With reduced motion enabled, playback should start paused. Check portrait and landscape layouts, the console and network requests. Add a repeatable check for each new behavior.
+
+## Deployment
+
+`.github/workflows/pages.yml` publishes the three public files to GitHub Pages when a pull request merges into `main`. Keep the Pages source set to **GitHub Actions**. If adding public assets, include them explicitly in the packaging step. Keep repository guidance and other private files out of the artifact.
