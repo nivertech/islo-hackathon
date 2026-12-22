@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pendulum Wave</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module">
+      const message = document.querySelector('#message')
+      message.textContent = 'Loading the 3D scene…'
+      import('./main.js').catch(error => {
+        message.textContent = 'Unable to load the scene. Check your connection and reload the page.'
+        console.error(error)
+      })
+    </script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Pendulum Wave</h1>
+        <p id="hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-32 12 12)"/>
+            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+          </svg>
+          Drag to orbit
+        </p>
+      </header>
+      <canvas tabindex="0" aria-label="A wave of suspended spheres. Drag or use the arrow keys to rotate the view."></canvas>
+      <p id="message" role="status">Enable JavaScript to view the simulation.</p>
+      <fieldset disabled aria-label="Playback controls">
+        <button id="play" type="button" aria-label="Pause">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none">
+            <path id="pause-icon" d="M6 5h4v14H6zM14 5h4v14h-4z"/>
+            <path id="play-icon" d="M7 4l13 8-13 8z"/>
+          </svg>
+        </button>
+        <label for="speed">Speed</label>
+        <input id="speed" type="range" min="0.25" max="2" step="0.25" value="1">
+        <output for="speed">1×</output>
+        <button id="reset" type="button" aria-label="Reset simulation and view" title="Reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 10a8.5 8.5 0 1 1 1.6 7M3.5 4.5V10H9"/>
+          </svg>
+        </button>
+      </fieldset>
+    </main>
+  </body>
+</html>
