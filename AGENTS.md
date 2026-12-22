@@ -25,4 +25,6 @@ Pause the wave, then drag the view and try the arrow keys with the canvas focuse
 
 ## Deployment
 
-`.github/workflows/pages.yml` publishes the three public files to GitHub Pages when a pull request merges into `main`. Keep the Pages source set to **GitHub Actions**. If adding public assets, include them explicitly in the packaging step. Keep repository guidance and other private files out of the artifact.
+`.github/workflows/pages.yml` runs on pushes to `main` so the deployment uses `refs/heads/main`. It publishes only when GitHub identifies the pushed commit as the result of a PR merged into `main`. Keep the Pages source set to **GitHub Actions** and the `github-pages` environment restricted to `main`.
+
+After a merge, check that the Actions run uses the merged commit and the site loads under `/islo-hackathon/`. A direct push should skip packaging and deployment. If adding public assets, include them explicitly in the packaging step. Keep repository guidance and other private files out of the artifact.
