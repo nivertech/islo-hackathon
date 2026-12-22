@@ -1,9 +1,9 @@
 name: Deploy to GitHub Pages
 
 on:
-  pull_request:
+  # Pages checks the event ref, so deploy from main after the merge.
+  push:
     branches: [main]
-    types: [closed]
 
 permissions: {}
 
@@ -12,15 +12,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-merge:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      merged: ${{ steps.pr.outputs.merged }}
+    steps:
+      - name: Match the pushed commit to a merged pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          merged=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" \
+            --jq 'any(.[]; .merged_at and .base.ref == env.GITHUB_REF_NAME and .merge_commit_sha == env.GITHUB_SHA)')
+          echo "merged=$merged" >> "$GITHUB_OUTPUT"
+
   package:
-    if: github.event.pull_request.merged == true
+    needs: check-merge
+    if: needs.check-merge.outputs.merged == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.merge_commit_sha }}
           persist-credentials: false
       - name: Check JavaScript and stage only the public files
         run: |
