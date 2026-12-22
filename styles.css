@@ -1,0 +1,81 @@
+:root {
+  color: #14213b;
+  font: 16px/1.4 system-ui, sans-serif;
+  background: #edf1f6;
+}
+
+body, h1, p, fieldset { margin: 0; }
+main {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 300px;
+  background: radial-gradient(ellipse at 44% 30%, #fff 0%, #f2f6fa 48%, #dce5f0 100%);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+canvas:active { cursor: grabbing; }
+:focus-visible { outline: 3px solid #2e64d9; outline-offset: 3px; }
+canvas:focus-visible { outline-offset: -4px; }
+
+header, #hint, fieldset {
+  display: flex;
+  align-items: center;
+}
+header {
+  padding: clamp(12px, 4vh, 40px) clamp(16px, 5vw, 64px) 0;
+  justify-content: space-between;
+}
+h1 { font-size: clamp(1.25rem, 2.2vw, 2rem); letter-spacing: -0.05em; }
+#hint { gap: 7px; color: #435472; font-size: 0.875rem; }
+svg { width: 22px; height: 22px; }
+svg:not([fill]) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#message { position: absolute; inset: 45% 8% auto; text-align: center; }
+fieldset {
+  justify-self: center;
+  margin-bottom: max(4vh, env(safe-area-inset-bottom));
+  gap: clamp(8px, 2.5vw, 16px);
+  padding: 9px 12px 9px 9px;
+  border: 1px solid white;
+  border-radius: 100px;
+  background: #ffffffef;
+  box-shadow: 0 12px 40px #20386615, 0 2px 6px #2038660c;
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+button {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 44px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+}
+#play { background: #162441; color: white; }
+#play:hover { background: #30436a; }
+#reset:hover { background: #e6ebf3; }
+#play[aria-label="Pause"] #play-icon,
+#play[aria-label="Play"] #pause-icon { display: none; }
+input { width: clamp(58px, 25vw, 154px); height: 32px; margin: 0; accent-color: #285fdf; cursor: pointer; }
+output { width: 3.25em; font-variant-numeric: tabular-nums; }
+@media (max-width: 360px) {
+  #hint svg { display: none; }
+  input { width: 17vw; }
+}
